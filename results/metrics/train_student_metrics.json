@@ -1,0 +1,13 @@
+{
+  "student_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "num_train_examples": 492,
+  "train_duration_minutes": 0.43,
+  "train_loss": 1.1502423286437988,
+  "learning_rate": 0.0002,
+  "num_epochs": 1,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "max_seq_length": 1024,
+  "adapter_dir": "/data/aiops_distill_7b_to_1_5b_checkpoints/lora_bf16_qwen2.5_1.5b_distill_adapter",
+  "gpu_0_peak_vram_gb": 24.63
+}

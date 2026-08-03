@@ -1,0 +1,28 @@
+{
+  "teacher_model": "Qwen/Qwen2.5-7B-Instruct",
+  "student_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 42,
+  "distill_prompt_count": 1000,
+  "eval_count": 50,
+  "source_train": "/data/aiops_llm_poc_72b_data/aiops_mix_train_5k.jsonl",
+  "source_test": "/data/aiops_llm_poc_72b_data/aiops_mix_test_100.jsonl",
+  "prompts_jsonl": "/data/aiops_distill_7b_to_1_5b_data/distill_prompts_1k.jsonl",
+  "eval_jsonl": "/data/aiops_distill_7b_to_1_5b_data/eval_holdout_50.jsonl",
+  "note": "Eval IDs never used for teacher generation or student training.",
+  "teacher_generation": {
+    "teacher_model": "Qwen/Qwen2.5-7B-Instruct",
+    "teacher_adapter": "/data/aiops_distill_7b_to_1_5b_checkpoints/lora_bf16_qwen2.5_7b_aiops_teacher_adapter",
+    "prompts_requested": 500,
+    "newly_generated": 264,
+    "skipped_existing": 236,
+    "kept_after_filter": 499,
+    "dropped_short": 1,
+    "seconds": 2461.21,
+    "seed": 42,
+    "max_new_tokens": 256,
+    "temperature": 0.3,
+    "do_sample": false,
+    "teacher_gen_jsonl": "/data/aiops_distill_7b_to_1_5b_data/teacher_generations_v2.jsonl",
+    "distill_train_jsonl": "/data/aiops_distill_7b_to_1_5b_data/distill_train_v2.jsonl"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "teacher_model": "Qwen/Qwen2.5-7B-Instruct",
+  "num_train_examples": 994,
+  "train_duration_minutes": 2.05,
+  "train_loss": 1.330237661089216,
+  "adapter_dir": "/data/aiops_distill_7b_to_1_5b_checkpoints/lora_bf16_qwen2.5_7b_aiops_teacher_adapter",
+  "gpu_0_peak_vram_gb": 15.05,
+  "gpu_1_peak_vram_gb": 20.95
+}

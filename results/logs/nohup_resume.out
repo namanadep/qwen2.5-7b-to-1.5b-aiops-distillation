@@ -1,0 +1,65 @@
+bash: /data/aiops_distill_7b_to_1_5b/run_pipeline_resume.sh: No such file or directory
+===== RESUME 2026-08-01T15:52:19+05:30 CUDA_VISIBLE_DEVICES=0 =====
+--- generate_teacher_data (resume, limit=500, greedy 256tok) ---
+Resuming with 99 existing generations
+=== Teacher generation: Qwen/Qwen2.5-7B-Instruct ===
+Prompts: 500 | already done: 99
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<01:20,  4.22it/s]Loading weights:   1%|          | 2/339 [00:00<01:11,  4.69it/s]Loading weights:   2%|▏         | 6/339 [00:00<00:23, 14.24it/s]Loading weights:   5%|▌         | 18/339 [00:00<00:07, 43.21it/s]Loading weights:   9%|▉         | 30/339 [00:00<00:04, 63.86it/s]Loading weights:  12%|█▏        | 42/339 [00:00<00:03, 77.48it/s]Loading weights:  16%|█▌        | 53/339 [00:00<00:03, 84.82it/s]Loading weights:  19%|█▉        | 65/339 [00:01<00:03, 89.78it/s]Loading weights:  23%|██▎       | 77/339 [00:01<00:02, 95.06it/s]Loading weights:  26%|██▋       | 89/339 [00:01<00:02, 97.96it/s]Loading weights:  29%|██▉       | 100/339 [00:01<00:02, 99.27it/s]Loading weights:  33%|███▎      | 113/339 [00:01<00:02, 103.86it/s]Loading weights:  37%|███▋      | 125/339 [00:01<00:02, 102.80it/s]Loading weights:  41%|████      | 138/339 [00:01<00:01, 103.27it/s]Loading weights:  44%|████▍     | 150/339 [00:01<00:01, 107.74it/s]Loading weights:  47%|████▋     | 161/339 [00:01<00:01, 108.16it/s]Loading weights:  51%|█████▏    | 174/339 [00:02<00:01, 110.19it/s]Loading weights:  55%|█████▌    | 188/339 [00:02<00:01, 117.81it/s]Loading weights:  59%|█████▉    | 200/339 [00:02<00:01, 114.38it/s]Loading weights:  63%|██████▎   | 212/339 [00:02<00:01, 110.48it/s]Loading weights:  66%|██████▋   | 225/339 [00:02<00:00, 114.66it/s]Loading weights:  70%|██████▉   | 237/339 [00:02<00:00, 113.83it/s]Loading weights:  73%|███████▎  | 249/339 [00:02<00:00, 111.27it/s]Loading weights:  77%|███████▋  | 261/339 [00:02<00:00, 112.92it/s]Loading weights:  81%|████████  | 273/339 [00:02<00:00, 108.87it/s]Loading weights:  84%|████████▍ | 284/339 [00:03<00:00, 108.58it/s]Loading weights:  88%|████████▊ | 297/339 [00:03<00:00, 114.26it/s]Loading weights:  92%|█████████▏| 312/339 [00:03<00:00, 123.45it/s]Loading weights:  97%|█████████▋| 328/339 [00:03<00:00, 124.78it/s]Loading weights: 100%|██████████| 339/339 [00:03<00:00, 96.28it/s] 
+  generated 25 (+99 skipped) | 0.19 ex/s | last_len=578
+  generated 50 (+99 skipped) | 0.19 ex/s | last_len=1289
+  generated 75 (+99 skipped) | 0.19 ex/s | last_len=1207
+  generated 100 (+99 skipped) | 0.19 ex/s | last_len=815
+  generated 125 (+99 skipped) | 0.19 ex/s | last_len=954
+  generated 150 (+99 skipped) | 0.19 ex/s | last_len=1169
+  generated 175 (+99 skipped) | 0.19 ex/s | last_len=1183
+  generated 200 (+99 skipped) | 0.19 ex/s | last_len=1269
+  generated 225 (+99 skipped) | 0.19 ex/s | last_len=469
+  generated 250 (+99 skipped) | 0.19 ex/s | last_len=529
+  generated 275 (+99 skipped) | 0.19 ex/s | last_len=1136
+  generated 300 (+99 skipped) | 0.19 ex/s | last_len=439
+  generated 325 (+99 skipped) | 0.19 ex/s | last_len=1206
+  generated 350 (+99 skipped) | 0.19 ex/s | last_len=473
+  generated 375 (+99 skipped) | 0.19 ex/s | last_len=609
+  generated 400 (+99 skipped) | 0.19 ex/s | last_len=471
+Saved generations: /data/aiops_distill_7b_to_1_5b_data/teacher_generations.jsonl
+Distill train: /data/aiops_distill_7b_to_1_5b_data/distill_train.jsonl (492 rows, dropped 8)
+Teacher gen time: 35.2 min
+--- train_student_lora ---
+=== Student LoRA-BF16 distillation SFT ===
+Student: Qwen/Qwen2.5-1.5B-Instruct
+Train: /data/aiops_distill_7b_to_1_5b_data/distill_train.jsonl
+  GPU 0: NVIDIA H200 NVL (139.7 GB)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   1%|          | 3/338 [00:00<00:11, 29.72it/s]Loading weights:  19%|█▊        | 63/338 [00:00<00:00, 332.81it/s]Loading weights:  40%|███▉      | 134/338 [00:00<00:00, 487.89it/s]Loading weights:  54%|█████▍    | 183/338 [00:00<00:00, 429.49it/s]Loading weights:  72%|███████▏  | 245/338 [00:00<00:00, 484.24it/s]Loading weights:  93%|█████████▎| 313/338 [00:00<00:00, 525.39it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 487.35it/s]
+trainable params: 18,464,768 || all params: 1,562,179,072 || trainable%: 1.1820
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 492 examples [00:00, 10814.99 examples/s]
+Map:   0%|          | 0/492 [00:00<?, ? examples/s]Map: 100%|██████████| 492/492 [00:00<00:00, 1344.94 examples/s]Map: 100%|██████████| 492/492 [00:00<00:00, 1330.48 examples/s]
+[transformers] warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+  0%|          | 0/16 [00:00<?, ?it/s]  6%|▋         | 1/16 [00:03<00:46,  3.12s/it] 12%|█▎        | 2/16 [00:04<00:30,  2.21s/it] 19%|█▉        | 3/16 [00:06<00:25,  1.94s/it] 25%|██▌       | 4/16 [00:07<00:21,  1.79s/it] 31%|███▏      | 5/16 [00:09<00:18,  1.71s/it] 38%|███▊      | 6/16 [00:10<00:16,  1.65s/it] 44%|████▍     | 7/16 [00:12<00:14,  1.63s/it] 50%|█████     | 8/16 [00:14<00:12,  1.61s/it] 56%|█████▋    | 9/16 [00:15<00:11,  1.59s/it] 62%|██████▎   | 10/16 [00:17<00:09,  1.59s/it]                                               {'loss': '1.237', 'grad_norm': '0.2661', 'learning_rate': '8.955e-05', 'epoch': '0.6504'}
+ 62%|██████▎   | 10/16 [00:17<00:09,  1.59s/it] 69%|██████▉   | 11/16 [00:18<00:07,  1.59s/it] 75%|███████▌  | 12/16 [00:20<00:06,  1.58s/it] 81%|████████▏ | 13/16 [00:21<00:04,  1.57s/it] 88%|████████▊ | 14/16 [00:23<00:03,  1.56s/it] 94%|█████████▍| 15/16 [00:25<00:01,  1.57s/it]100%|██████████| 16/16 [00:25<00:00,  1.27s/it]                                               {'train_runtime': '25.67', 'train_samples_per_second': '19.16', 'train_steps_per_second': '0.623', 'train_loss': '1.15', 'epoch': '1'}
+100%|██████████| 16/16 [00:25<00:00,  1.27s/it]100%|██████████| 16/16 [00:25<00:00,  1.60s/it]
+Adapter saved: /data/aiops_distill_7b_to_1_5b_checkpoints/lora_bf16_qwen2.5_1.5b_distill_adapter
+Metrics: /data/aiops_distill_7b_to_1_5b_results/train_student_metrics.json
+Loss=1.1502 time=0.43 min
+--- eval student_after ---
+=== Eval: student_1.5b_after_distill ===
+Examples: 50
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   4%|▍         | 14/338 [00:00<00:02, 137.50it/s]Loading weights:   9%|▉         | 32/338 [00:00<00:02, 117.24it/s]Loading weights:  29%|██▊       | 97/338 [00:00<00:00, 301.34it/s]Loading weights:  49%|████▉     | 167/338 [00:00<00:00, 423.15it/s]Loading weights:  70%|███████   | 238/338 [00:00<00:00, 500.73it/s]Loading weights:  93%|█████████▎| 315/338 [00:00<00:00, 583.41it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 462.82it/s]
+Loading adapter: /data/aiops_distill_7b_to_1_5b_checkpoints/lora_bf16_qwen2.5_1.5b_distill_adapter
+  10/50 mean_F1=0.167
+  20/50 mean_F1=0.136
+  30/50 mean_F1=0.129
+  40/50 mean_F1=0.127
+  50/50 mean_F1=0.127
+Saved /data/aiops_distill_7b_to_1_5b_results/eval_student_1.5b_after.json | F1=0.127 recall=0.2192 structured=0.14 tok/s=24.02 VRAM=4.72GB
+--- measure_size ---
+=== Size metrics ===
+teacher: 7.616B params, 14.2 GB disk
+student: 1.544B params, 2.89 GB disk
+Saved /data/aiops_distill_7b_to_1_5b_results/size_speed_metrics.json
+--- compare report ---
+Wrote /data/aiops_distill_7b_to_1_5b_results/distillation_comprehensive_report.md
+===== DONE 2026-08-01T16:37:14+05:30 =====
+Report: /data/aiops_distill_7b_to_1_5b_results/distillation_comprehensive_report.md
